@@ -5,17 +5,18 @@ A Kotlin console project created as part of my learning process.
 ## Overview
 
 This project is being developed step by step while I study Kotlin.
-At the current stage, the program reads a Tic-Tac-Toe board from console input, validates the entered board, prints it as a 3x3 grid, and evaluates the game state.
+At the current stage, the program starts with an empty 3x3 board, lets two players make moves from the console, prints the board after each turn, and determines the final game state.
 
 ## Current Features
 
-- Reads a 9-character board state from console input
-- Accepts `X`, `O`, and `_` as valid symbols
-- Re-prompts the user when the input is invalid
-- Displays the board with borders
+- Creates an empty Tic-Tac-Toe board
+- Alternates turns between `Player 1` (`X`) and `Player 2` (`O`)
+- Accepts move coordinates from `1` to `3`
+- Re-prompts the user when coordinates are invalid or a cell is already occupied
+- Displays the board with borders after each move
 - Detects the current game result:
-  - `X wins`
-  - `O wins`
+  - `Player 1 wins`
+  - `Player 2 wins`
   - `Draw`
   - `Game not finished`
   - `Impossible`
@@ -28,29 +29,36 @@ At the current stage, the program reads a Tic-Tac-Toe board from console input, 
 
 1. Open the project in IntelliJ IDEA
 2. Run `Main.kt`
-3. Enter a 9-character string using `X`, `O`, and `_`
+3. Enter two coordinates for each move
 
-Example input:
-
-```text
-XOXOOX___
-```
-
-Example output:
+Example session:
 
 ```text
 ---------
-| X O X |
-| O O X |
+| _ _ _ |
+| _ _ _ |
 | _ _ _ |
 ---------
-Game not finished
+Player 1 input your move:
+1 1
+---------
+| X _ _ |
+| _ _ _ |
+| _ _ _ |
+---------
+Player 2 input your move:
+1 2
+---------
+| X _ _ |
+| O _ _ |
+| _ _ _ |
+---------
 ```
 
 ## Project Status
 
 This project is still in progress.
-It currently focuses on board input, validation, display, and game state analysis.
+It currently focuses on turn-based gameplay, board display, input validation, and game state analysis.
 More gameplay features and code improvements will be added over time.
 
 ## Learning Goal

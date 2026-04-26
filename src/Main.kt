@@ -1,43 +1,15 @@
 package tictactoe
 
-import kotlin.math.abs
-
-fun readBoard():List<List<Char>>{
-    val grid = listOf(
-        mutableListOf('_','_','_'),
-        mutableListOf('_','_','_'),
-        mutableListOf('_','_','_')
+fun makeBoard(): Array<CharArray>{
+    val grid = arrayOf(
+        charArrayOf('_','_','_'),
+        charArrayOf('_','_','_'),
+        charArrayOf('_','_','_')
     )
-    val validSet = setOf('_','X','O')
-    val validLength = grid.size*grid.first().size
-    var invalidInput = true
-
-    while(invalidInput){
-        val inputString = readln()
-
-        for (char in inputString){
-            if (char !in validSet || inputString.length != validLength) {
-                invalidInput = true
-                break
-            }
-            invalidInput = false
-        }
-
-        if (invalidInput) {
-            println("Incorrect input, try again")
-        }
-        else{
-            for (i in grid.indices){
-                for (j in grid[i].indices){
-                    grid[i][j] = inputString[grid.first().size*i+j]
-                }
-            }
-        }
-    }
     return grid
 }
 
-fun printBoard(grid: List<List<Char>>) {
+fun printBoard(grid: Array<CharArray>) {
     println("""
         ---------
         | ${grid[0][0]} ${grid[0][1]} ${grid[0][2]} |
@@ -47,15 +19,15 @@ fun printBoard(grid: List<List<Char>>) {
     """.trimIndent())
 }
 
-fun getGameState(grid: List<List<Char>>): String {
+fun getGameState(grid: Array<CharArray>): String {
     var xInARow = false
     var oInARow = false
     var emptyCellsExist = false
     var xCells = 0
     var oCells = 0
 
-    val col = mutableListOf(0,0,0)
-    val diag = mutableListOf(0,0)
+    val col = IntArray(3){0}
+    val diag = IntArray(2){0}
     for (i in grid.indices){
         var row = 0
         for (j in grid[i].indices){
@@ -106,17 +78,73 @@ fun getGameState(grid: List<List<Char>>): String {
         oInARow = true
     }
 
-    return when{
-        xInARow && oInARow || abs(xCells - oCells) >= 2 -> "Impossible"
-        xInARow -> "X wins"
-        oInARow -> "O wins"
+    val diff = xCells - oCells
+
+    return when {
+        xInARow && oInARow || diff !in 0..1 -> "Impossible"
+        xInARow && diff != 1 -> "Impossible"
+        oInARow && diff != 0 -> "Impossible"
+        xInARow -> "Player 1 wins"
+        oInARow -> "Player 2 wins"
         !emptyCellsExist -> "Draw"
         else -> "Game not finished"
     }
 }
 
+fun makeMove(grid: Array<CharArray>, isPlayerOne: Boolean){
+    val symbol = if (isPlayerOne) 'X' else 'O'
+    val playerName = if (isPlayerOne) "Player 1" else "Player 2"
+
+    println("$playerName input your move:")
+
+    while(true){
+        val input = readln().trim().split(Regex("\\s+"))
+        val x = input.getOrNull(0)?.toIntOrNull()
+        val y = input.getOrNull(1)?.toIntOrNull()
+
+        if (x == null || y == null){
+            println("You should enter 2 numbers!")
+            continue
+        }
+
+        val outOfBounds = x !in 1..3 || y !in 1..3
+
+        if (outOfBounds){
+            println("Coordinates should be from 1 to 3!")
+            continue
+        }
+
+        val cellIsOccupied = grid[x-1][y-1] != '_'
+
+        if (cellIsOccupied) {
+            println("This cell is occupied! Choose another one!")
+            continue
+        }
+
+        grid[x-1][y-1] = symbol
+
+        break
+    }
+}
+
 fun main() {
-    val board = readBoard()
+    val board = makeBoard()
+
+    var isPlayerOne = true
+
     printBoard(board)
-    println(getGameState(board))
+
+    var currentGameState = getGameState(board)
+
+    while(currentGameState == "Game not finished") {
+        makeMove(board, isPlayerOne)
+
+        printBoard(board)
+
+        isPlayerOne = !isPlayerOne
+
+        currentGameState = getGameState(board)
+    }
+
+    println(currentGameState)
 }

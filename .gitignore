@@ -7,6 +7,7 @@ out/
 
 ### Kotlin ###
 .kotlin
+build-review.jar
 
 ### Eclipse ###
 .apt_generated
